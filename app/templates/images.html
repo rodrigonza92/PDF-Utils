@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Imágenes a PDF - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-to-pdf">
+                <h4 class="mb-0">
+                    <i class="ti ti-photo"></i>
+                    Imágenes a PDF
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="imagesForm">
+                    <!-- Drop Zone -->
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar imágenes</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta imágenes aquí</p>
+                                <p class="text-muted small">Formatos soportados: JPG, PNG, BMP, TIFF, GIF, WebP</p>
+                                <label for="imageFiles" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar imágenes
+                                </label>
+                                <input type="file" id="imageFiles" multiple accept=".jpg,.jpeg,.png,.bmp,.tiff,.gif,.webp" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Sin límite de cantidad. Tamaño máximo por imagen: 50MB.
+                        </div>
+                    </div>
+                    
+                    <!-- File List -->
+                    <div id="fileList" class="mb-3 d-none">
+                        <label class="form-label">Imágenes seleccionadas:</label>
+                        <ul class="list-group" id="selectedFilesList"></ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-photo"></i>
+                            Convertir a PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Convirtiendo imágenes a PDF...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary" id="retryBtn">
+                            <i class="ti ti-reload"></i>
+                            Intentar nuevamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

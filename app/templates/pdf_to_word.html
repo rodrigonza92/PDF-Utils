@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}PDF a Word - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-pdf-office">
+                <h4 class="mb-0">
+                    <i class="ti ti-file-word"></i>
+                    Convertir PDF a Word
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="pdfToWordForm">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar PDF</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta un archivo PDF aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="pdfFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="pdfFile" accept=".pdf" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Tamaño máximo: 50MB.
+                        </div>
+                    </div>
+
+                    <div id="fileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo seleccionado:</strong> <span id="fileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="fileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="format" class="form-label">Formato de salida</label>
+                        <select class="form-select" id="format">
+                            <option value="docx" selected>DOCX (Word 2007+)</option>
+                            <option value="doc">DOC (Word 97-2003)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="mode" class="form-label">Modo de reconocimiento</label>
+                        <select class="form-select" id="mode">
+                            <option value="flow" selected>Flow (mejor layout)</option>
+                            <option value="textboxes">Textboxes (más rápido)</option>
+                        </select>
+                        <div class="form-text text-muted">
+                            Flow preserva mejor el diseño del documento
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-file-word"></i>
+                            Convertir a Word
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Convirtiendo PDF a Word...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="ti ti-info-circle"></i>
+                        Información
+                    </h6>
+                    <ul class="mb-0 small text-muted">
+                        <li>El archivo se procesa localmente en tu navegador</li>
+                        <li>Los archivos temporales se eliminan automáticamente</li>
+                        <li>La conversión preserva el formato del documento</li>
+                        <li>Compatible con documentos PDF basados en texto</li>
+                        <li>Modo Flow: mejor preservación de diseño y tablas</li>
+                        <li>Modo Textboxes: conversión más rápida pero menos precisa</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

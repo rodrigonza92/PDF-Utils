@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Markdown a PDF - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-to-pdf">
+                <h4 class="mb-0">
+                    <i class="ti ti-markdown"></i>
+                    Convertir Markdown a PDF
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="markdownToPdfForm">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar Markdown</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta un archivo Markdown aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="markdownFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="markdownFile" accept=".md,.markdown" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Tamaño máximo: 50MB.
+                        </div>
+                    </div>
+
+                    <div id="fileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo seleccionado:</strong> <span id="fileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="fileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-file-type-pdf"></i>
+                            Convertir a PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Convirtiendo Markdown a PDF...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

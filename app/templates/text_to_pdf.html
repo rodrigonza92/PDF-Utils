@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Texto a PDF - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-to-pdf">
+                <h4 class="mb-0">
+                    <i class="ti ti-file-type-pdf"></i>
+                    Convertir Texto a PDF
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="textToPdfForm">
+                    <div class="mb-3">
+                        <label for="textContent" class="form-label">Contenido de Texto</label>
+                        <textarea class="form-control" id="textContent" rows="10" required placeholder="Escribe o pega tu texto aquí..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="ti ti-file-type-pdf"></i>
+                            Convertir a PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Convirtiendo texto a PDF...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="ti ti-info-circle"></i>
+                    Información
+                </h6>
+                <ul class="mb-0 small text-muted">
+                    <li>El archivo se procesa localmente en tu navegador</li>
+                    <li>Los archivos temporales se eliminan automáticamente</li>
+                    <li>Soporta texto plano y HTML simple</li>
+                    <li>Configuración de fuente y espaciado incluida</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

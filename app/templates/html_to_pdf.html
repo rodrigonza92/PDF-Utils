@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}HTML a PDF - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-to-pdf">
+                <h4 class="mb-0">
+                    <i class="ti ti-file-type-pdf"></i>
+                    Convertir HTML a PDF
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="htmlToPdfForm">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar HTML</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta un archivo HTML aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="htmlFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="htmlFile" accept=".html,.htm" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Tamaño máximo: 50MB.
+                        </div>
+                    </div>
+
+                    <div id="fileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo seleccionado:</strong> <span id="fileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="fileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="mediaType" class="form-label">Tipo de media</label>
+                        <select class="form-select" id="mediaType">
+                            <option value="print" selected>Print (para impresión)</option>
+                            <option value="screen">Screen (para pantalla)</option>
+                        </select>
+                        <div class="form-text text-muted">
+                            Print: mejor para documentos finales
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableMediaQueries" checked>
+                            <label class="form-check-label" for="enableMediaQueries">
+                                Habilitar media queries
+                            </label>
+                        </div>
+                        <div class="form-text text-muted">
+                            Permite estilos CSS responsivos
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="fontEmbedding" class="form-label">Embedding de fuentes</label>
+                        <select class="form-select" id="fontEmbedding">
+                            <option value="embed" selected>Embed (incrustar)</option>
+                            <option value="none">None (no incrustar)</option>
+                        </select>
+                        <div class="form-text text-muted">
+                            Embed: mejor portabilidad pero mayor tamaño
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-file-type-pdf"></i>
+                            Convertir a PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Convirtiendo HTML a PDF...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title">
+                        <i class="ti ti-info-circle"></i>
+                        Información
+                    </h6>
+                    <ul class="mb-0 small text-muted">
+                        <li>El archivo se procesa localmente en tu navegador</li>
+                        <li>Los archivos temporales se eliminan automáticamente</li>
+                        <li>La conversión preserva el diseño del HTML</li>
+                        <li>Compatible con HTML5 y CSS moderno</li>
+                        <li>Tipo Print: optimizado para impresión</li>
+                        <li>Tipo Screen: optimizado para visualización en pantalla</li>
+                        <li>Media queries: permite estilos responsivos</li>
+                        <li>Embed de fuentes: mejor portabilidad pero mayor tamaño</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

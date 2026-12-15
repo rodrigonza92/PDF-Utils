@@ -1,0 +1,5 @@
+# Development / test dependencies (not needed at runtime)
+pytest>=8.0.0
+pytest-asyncio>=1.0.0
+# starlette 1.x (via fastapi 0.167) usa httpx2 para TestClient
+httpx2>=2.15.0

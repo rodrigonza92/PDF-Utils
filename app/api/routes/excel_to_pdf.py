@@ -1,0 +1,112 @@
+"""Excel to PDF conversion API route.
+
+Handles Excel (XLS/XLSX) to PDF conversion requests.
+"""
+
+import logging
+from pathlib import Path
+from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, status
+from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
+
+from ...core.office_to_pdf.excel_to_pdf import convert_excel_to_pdf
+from ...services.file_manager import FileManager, cleanup_workspace
+from ...api.dependencies import get_file_manager, validate_excel_upload
+from ...core.exceptions import ExcelToPDFError
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter(prefix="/excel-to-pdf", tags=["Conversions"])
+
+
+@router.post("/", response_class=FileResponse)
+async def excel_to_pdf_endpoint(
+    file: UploadFile = File(..., description="Excel file to convert (XLS or XLSX)"),
+    file_manager: FileManager = Depends(get_file_manager),
+) -> FileResponse:
+    """Convert an Excel spreadsheet (XLS/XLSX) to PDF format.
+
+    Uses a fallback strategy:
+    1. Attempts LibreOffice headless conversion (if available)
+    2. Converts with LibreOffice headless
+    4. Returns error if all methods fail
+
+    Args:
+        file: Uploaded Excel file (.xls or .xlsx)
+        file_manager: FileManager instance for handling temp files
+
+    Returns:
+        FileResponse with converted PDF file
+
+    Raises:
+        HTTPException: 
+            - 415 if file type is invalid
+            - 413 if file size exceeds limit
+            - 422 if file is not a valid Excel file
+            - 500 if conversion fails
+    """
+    temp_files = []
+
+    def cleanup(paths):
+        for p in paths:
+            try:
+                if p and p.exists():
+                    p.unlink()
+                    logger.debug(f"Cleaned up temporary file: {p}")
+            except Exception as e:
+                logger.warning(f"Failed to clean up temporary file {p}: {e}")
+
+    workspace = None
+    pending = True
+    temp_files = []
+    try:
+        logger.info(f"Received Excel file: {file.filename}")
+        input_path = await validate_excel_upload(file, file_manager)
+        temp_files.append(input_path)
+
+        output_filename = f"{input_path.stem}.pdf"
+        workspace = file_manager.get_temp_dir("excel_to_pdf")
+        output_path = workspace / output_filename
+
+        logger.info(f"Converting {input_path.name} to {output_filename}")
+
+        await convert_excel_to_pdf(input_path, output_path)
+
+        if not output_path.exists():
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="PDF file was not created during conversion",
+            )
+
+        logger.info(f"Conversion successful: {output_filename}")
+
+        pending = False
+        return FileResponse(
+            path=str(output_path),
+            media_type="application/pdf",
+            filename=output_filename,
+            headers={"Content-Disposition": f'attachment; filename="{output_filename}"'},
+            background=BackgroundTask(cleanup_workspace, workspace, *temp_files),
+        )
+
+    except HTTPException:
+        raise
+
+    except ExcelToPDFError as e:
+        logger.error(f"Excel to PDF conversion failed: {e}")
+        cleanup(temp_files)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Conversion failed: {str(e)}",
+        )
+
+    except Exception as e:
+        logger.error(f"Unexpected error during conversion: {e}", exc_info=True)
+        cleanup(temp_files)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Conversion failed: {str(e)}",
+        )
+    finally:
+        if pending and workspace is not None:
+            cleanup_workspace(workspace, *temp_files)

@@ -1,0 +1,93 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+.eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store
+Thumbs.db
+*.log
+
+# Docker
+*.tar
+*.tar.gz
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# Backup files
+*.bak
+*.backup
+backup/
+plans/
+
+# Artefactos de pip install sin comillas (por ejemplo =24.1.0)
+=*
+.env
+
+# Artefactos de agentes
+.atl/
+.pytest_cache/
+.ruff_cache/
+
+# Planes y notas de agentes
+odd/
+plans/
+docs/plans/
+docs/notas/
+
+# Datos y artefactos locales
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.mmdb
+
+# Entornos (mantener el ejemplo)
+.env.*
+!.env.example
+
+# Cobertura y caches de herramientas
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.tox/
+.nox/
+
+# Claves privadas
+*.pem
+*.key
