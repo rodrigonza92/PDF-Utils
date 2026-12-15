@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}PDF-Utils {% endblock %}
+
+{% block content %}
+<h5 class="mb-3">Editar y organizar PDF</h5>
+<div class="row g-4">
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/compress" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file"></i></div>
+                <h5 class="card-title mt-3">Comprimir PDF</h5>
+                <p class="card-text text-muted">
+                    Reduce el tamaño de archivos PDF manteniendo la calidad.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/unlock" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-lock-open"></i></div>
+                <h5 class="card-title mt-3">Desbloquear PDF</h5>
+                <p class="card-text text-muted">
+                    Elimina la protección de archivos PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/protect" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-lock"></i></div>
+                <h5 class="card-title mt-3">Proteger con Contraseña</h5>
+                <p class="card-text text-muted">
+                    Pide una contraseña para abrir el PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/merge" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-plus"></i></div>
+                <h5 class="card-title mt-3">Unir PDFs</h5>
+                <p class="card-text text-muted">
+                    Fusiona múltiples archivos PDF en un solo documento.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/rotate" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-reload"></i></div>
+                <h5 class="card-title mt-3">Rotar PDF</h5>
+                <p class="card-text text-muted">
+                    Rota páginas de PDF (0°, 90°, 180°, 270°).
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/delete-pages" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-trash"></i></div>
+                <h5 class="card-title mt-3">Eliminar Páginas</h5>
+                <p class="card-text text-muted">
+                    Elimina páginas de PDF (simple, rango, múltiple).
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/split-pages" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-layout-grid"></i></div>
+                <h5 class="card-title mt-3">Dividir Páginas</h5>
+                <p class="card-text text-muted">
+                    Divide páginas en cuadrícula (filas x columnas).
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/split-single-pages" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-files"></i></div>
+                <h5 class="card-title mt-3">Separar Páginas</h5>
+                <p class="card-text text-muted">
+                    Separa cada página de un PDF en archivos individuales.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/attach" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-paperclip"></i></div>
+                <h5 class="card-title mt-3">Adjuntar Archivo</h5>
+                <p class="card-text text-muted">
+                    Adjunta archivos a páginas de PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/ocr" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-scan"></i></div>
+                <h5 class="card-title mt-3">Reconocer Texto (OCR)</h5>
+                <p class="card-text text-muted">
+                    Agrega texto seleccionable a un PDF escaneado.
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+<h5 class="mb-3 mt-5">Convertir a PDF</h5>
+<div class="row g-4">
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/images" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-photo"></i></div>
+                <h5 class="card-title mt-3">Imágenes a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte imágenes JPG, PNG, BMP, etc. a PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/word-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-word"></i></div>
+                <h5 class="card-title mt-3">Word a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte archivos Word (.doc, .docx) a PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/excel-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-excel"></i></div>
+                <h5 class="card-title mt-3">Excel a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte archivos Excel (.xls, .xlsx) a PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/powerpoint-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-presentation"></i></div>
+                <h5 class="card-title mt-3">PowerPoint a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte presentaciones PowerPoint (.ppt, .pptx) a PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/text-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-typography"></i></div>
+                <h5 class="card-title mt-3">Texto a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte texto plano a documento PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/markdown-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-markdown"></i></div>
+                <h5 class="card-title mt-3">Markdown a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte archivos Markdown a formato PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/html-to-pdf" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-brand-html5"></i></div>
+                <h5 class="card-title mt-3">HTML a PDF</h5>
+                <p class="card-text text-muted">
+                    Convierte una página HTML a PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+<h5 class="mb-3 mt-5">Convertir desde PDF</h5>
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-word" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-word"></i></div>
+                <h5 class="card-title mt-3">PDF a Word</h5>
+                <p class="card-text text-muted">
+                    Convierte un PDF a un .docx editable, conservando el texto y las tablas.
+                </p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-excel" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-excel"></i></div>
+                <h5 class="card-title mt-3">PDF a Excel</h5>
+                <p class="card-text text-muted">
+                    Extrae las tablas del PDF a una planilla, con los números como números.
+                </p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-powerpoint" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-presentation"></i></div>
+                <h5 class="card-title mt-3">PDF a PowerPoint</h5>
+                <p class="card-text text-muted">
+                    Arma una presentación con el texto y las imágenes de cada página.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-text" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-typography"></i></div>
+                <h5 class="card-title mt-3">PDF a Texto</h5>
+                <p class="card-text text-muted">
+                    Extrae el texto de documentos PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-html" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-file-code"></i></div>
+                <h5 class="card-title mt-3">PDF a HTML</h5>
+                <p class="card-text text-muted">
+                    Convierte documentos PDF a formato HTML.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/pdf-to-svg" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-svg"></i></div>
+                <h5 class="card-title mt-3">PDF a SVG</h5>
+                <p class="card-text text-muted">
+                    Convierte documentos PDF a formato vectorial SVG.
+                </p>
+            </div>
+        </a>
+    </div>
+<div class="col-md-6 col-lg-3 mb-4">
+        <a href="/extract-images" class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="icon-circle mx-auto"><i class="ti ti-photo"></i></div>
+                <h5 class="card-title mt-3">PDF a Imágenes</h5>
+                <p class="card-text text-muted">
+                    Extrae todas las imágenes de un archivo PDF.
+                </p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="ti ti-info-circle"></i>
+            <strong>Información:</strong> Todos los archivos se procesan localmente y no se almacenan en ningún servidor. 
+            Los archivos temporales se eliminan automáticamente después del procesamiento.
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Reconocer texto (OCR) - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-from-pdf">
+                <h4 class="mb-0">
+                    <i class="ti ti-scan"></i>
+                    Reconocer texto (OCR)
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="ocrForm">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar PDF escaneado</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta un archivo PDF aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="pdfFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="pdfFile" accept=".pdf" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Pensado para escaneos: el PDF se ve igual, pero el texto queda
+                            seleccionable y después se puede convertir a Word, Excel o texto.
+                            Hasta 100 páginas.
+                        </div>
+                    </div>
+
+                    <div id="fileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo seleccionado:</strong> <span id="fileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="fileSize"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="ocrLanguage">Idioma del documento</label>
+                        <select class="form-select" id="ocrLanguage">
+                            <option value="spa+eng" selected>Español e inglés</option>
+                            <option value="spa">Solo español</option>
+                            <option value="eng">Solo inglés</option>
+                        </select>
+                        <div class="form-text text-muted">
+                            Elegir un solo idioma es más rápido y más preciso cuando el
+                            documento está en uno solo.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-scan"></i>
+                            Reconocer el texto
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Reconociendo el texto...
+                    </p>
+                </div>
+
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

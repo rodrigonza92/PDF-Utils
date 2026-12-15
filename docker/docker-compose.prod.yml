@@ -1,0 +1,96 @@
+# Stack para producción: app + Caddy al frente.
+#
+# Diferencias con docker-compose.yml (que queda para desarrollo local):
+#   - la app NO publica puerto: sólo la alcanza Caddy por la red interna
+#   - /tmp/pdf_utils vive en tmpfs, así ningún documento toca el disco
+#   - límites de memoria, CPU y procesos, para que un archivo patológico no
+#     se lleve puesto al resto
+#   - contenedor de sólo lectura, sin capabilities y sin escalada de privilegios
+#   - healthcheck y logs con rotación
+#
+# Uso:
+#   PDF_HOST=pdf.example.local docker compose -f docker/docker-compose.prod.yml up -d --build
+
+name: pdf-utils
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: pdf-utils:1.0.0
+    container_name: pdf-utils-app
+
+    # Sin `ports`: la app no es alcanzable desde el host ni desde la red.
+    # Sólo Caddy, por la red interna del compose.
+    expose:
+      - "8000"
+
+    environment:
+      - MAX_FILE_SIZE=52428800
+      - COMPRESSION_QUALITY=ebook
+      - GS_TIMEOUT=60
+      - DEFAULT_TIMEOUT=60
+      - CONVERSION_TIMEOUT=120
+      # LibreOffice necesita un HOME escribible para su perfil; con el
+      # contenedor de sólo lectura, el único lugar posible es /tmp (tmpfs).
+      - HOME=/tmp
+
+    # Nada de documentos en disco: los temporales viven en RAM y desaparecen
+    # con el contenedor, aunque el proceso muera a mitad de una conversión.
+    tmpfs:
+      - /tmp/pdf_utils:size=1g,mode=1777
+      - /tmp:size=512m,mode=1777
+
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    # LibreOffice se cuelga con el /dev/shm de 64 MB que Docker da por defecto:
+    # necesita memoria compartida para su conversión. Sin esto, un .docx chico
+    # deja el request colgado para siempre en vez de fallar.
+    shm_size: 512m
+
+    # Un archivo de 50 MB puede inflar mucho durante la conversión: estos topes
+    # hacen que el peor caso sea lento, no que se caiga el servidor.
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2.0
+    pids_limit: 256
+
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11.2-alpine
+    container_name: pdf-utils-edge
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - PDF_HOST=${PDF_HOST:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

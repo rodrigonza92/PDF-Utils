@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Adjuntar Archivos - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-manipulation">
+                <h4 class="mb-0">
+                    <i class="ti ti-paperclip"></i>
+                    Adjuntar Archivo a PDF
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="attachForm">
+                    <!-- Main PDF Drop Zone -->
+                    <div class="mb-3">
+                        <label class="form-label">PDF Principal</label>
+                        <div class="drop-zone" id="dropZoneMain">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta el PDF principal aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="mainFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="mainFile" accept=".pdf" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Tamaño máximo: 50MB.
+                        </div>
+                    </div>
+                    
+                    <!-- Main File Info -->
+                    <div id="mainFileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>PDF Principal:</strong> <span id="mainFileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="mainFileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Attachment Drop Zone -->
+                    <div class="mb-3">
+                        <label class="form-label">Archivo a Adjuntar</label>
+                        <div class="drop-zone" id="dropZoneAttach">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta el archivo a adjuntar aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="attachFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="attachFile" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Cualquier tipo de archivo (PDF, imágenes, documentos, etc.).
+                        </div>
+                    </div>
+                    
+                    <!-- Attach File Info -->
+                    <div id="attachFileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo a adjuntar:</strong> <span id="attachFileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="attachFileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Position Options -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Número de página</label>
+                            <input type="number" inputmode="numeric" class="form-control" id="pageNumber" value="0" min="0">
+                            <div class="form-text text-muted">Página donde se colocará el adjunto (0 = primera).</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Posición X</label>
+                            <input type="number" inputmode="numeric" class="form-control" id="xPosition" value="100" min="0">
+                            <div class="form-text text-muted">Coordenada horizontal.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Posición Y</label>
+                            <input type="number" inputmode="numeric" class="form-control" id="yPosition" value="100" min="0">
+                            <div class="form-text text-muted">Coordenada vertical.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-paperclip"></i>
+                            Adjuntar Archivo
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Adjuntando archivo...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary" id="retryBtn">
+                            <i class="ti ti-reload"></i>
+                            Intentar nuevamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

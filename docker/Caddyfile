@@ -1,0 +1,44 @@
+# Borde del servicio: TLS, límite de cuerpo y cabeceras.
+#
+# PDF_HOST define el nombre del sitio. Para una red interna sin DNS propio,
+# `localhost` sirve para probar; para la red interna, el nombre real y Caddy emite
+# el certificado con `tls internal` (su CA local) o con Let's Encrypt si el
+# nombre resuelve desde internet.
+#
+# `tls internal` obliga a los clientes a confiar en la CA de Caddy; ver
+# docs/DEPLOY.md para instalarla en las máquinas de los usuarios.
+
+{$PDF_HOST:localhost} {
+	tls internal
+
+	# El tope real de entrada: cualquier cosa más grande se corta acá, antes de
+	# llegar a la app y de que un parser intente abrirla.
+	request_body {
+		max_size 60MB
+	}
+
+	encode zstd gzip
+
+	reverse_proxy app:8000 {
+		# Sin reintentos silenciosos: si la app tarda, que el usuario lo vea.
+		transport http {
+			response_header_timeout 180s
+		}
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/pdf-utils.log {
+			roll_size 10mb
+			roll_keep 3
+		}
+		format json
+	}
+}

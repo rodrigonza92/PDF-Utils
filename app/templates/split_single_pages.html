@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Separar Páginas Individuales - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-manipulation">
+                <h4 class="mb-0">
+                    <i class="ti ti-files"></i>
+                    Separar Páginas Individuales
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="splitSinglePagesForm">
+                    <!-- Drop Zone -->
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar PDF</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta un archivo PDF aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="pdfFile" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivo
+                                </label>
+                                <input type="file" id="pdfFile" accept=".pdf" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Tamaño máximo: 50MB.
+                        </div>
+                    </div>
+                    
+                    <!-- File Info -->
+                    <div id="fileInfo" class="mb-3 d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-file"></i>
+                            <strong>Archivo seleccionado:</strong> <span id="fileName"></span>
+                            <span class="badge bg-secondary rounded-pill ms-2" id="fileSize"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Info -->
+                    <div class="mb-3">
+                        <div class="alert alert-info">
+                            <i class="ti ti-info-circle"></i>
+                            <strong>Información:</strong> Cada página del PDF se guardará como un archivo PDF independiente.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-files"></i>
+                            Separar Páginas
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Separando páginas...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary" id="retryBtn">
+                            <i class="ti ti-reload"></i>
+                            Intentar nuevamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

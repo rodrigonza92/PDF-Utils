@@ -1,0 +1,43 @@
+# Avisos de terceros
+
+PDF Utils — Copyright (C) 2026 Rodrigo Gonza. Se distribuye bajo GNU AGPL-3.0; el texto está en LICENSE.
+
+PDF Utils incluye y distribuye componentes de terceros. Este archivo cumple con
+la obligación de atribución de sus licencias.
+
+## Código portado desde Stirling-PDF
+
+Parte del código de conversión y de la organización de las tarjetas proviene de
+[Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF),
+usado bajo licencia MIT.
+
+    Stirling-PDF
+    Copyright (c) Stirling-Tools
+    Licencia MIT — texto en https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE
+    Las partes de Stirling bajo app/proprietary/, app/saas/ y engine/ NO se
+    usaron: son de licencia distinta y quedaron fuera del port. Ver
+    docs/PORT-FROM-STIRLING.md.
+
+## Componentes bajo GNU AGPL-3.0
+
+Estos componentes imponen la licencia AGPL-3.0 al programa combinado, y son la
+razón por la que PDF Utils se distribuye bajo AGPL-3.0 y no bajo MIT.
+
+| Componente | Versión | Licencia | Uso |
+|---|---|---|---|
+| PyMuPDF | 2.2 | AGPL-3.0 o comercial de Artifex | rotar, borrar páginas, proteger, texto a PDF, PDF a Word |
+| Ghostscript | 10.05.1 | AGPL-3.0 (Artifex) | compresión de PDF (`-dPDFSETTINGS`) |
+| pdf2docx | 0.5.13 | MIT, pero depende de PyMuPDF | PDF a Word |
+| pikepdf | 10.18.4 | MPL-2.0 | estructura y reparación de PDF |
+| OCRmyPDF | 17.15.1 | MPL-2.0 | OCR sobre PDF |
+| Tesseract | 5.x | Apache-2.0 | motor de OCR |
+| LibreOffice | 25.x | MPL-2.0 / LGPL-3.0 | conversión Office a PDF (proceso separado) |
+
+Quien quiera distribuir PDF Utils sin las obligaciones de AGPL sobre PyMuPDF o
+Ghostscript tiene el camino de las licencias comerciales de Artifex, o de
+sustituir esos dos componentes.
+
+## Dependencias permisivas
+
+El resto del árbol es MIT, BSD o Apache-2.0. El detalle completo, con versiones
+exactas, está en `requirements.lock`.

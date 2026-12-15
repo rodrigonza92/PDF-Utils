@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Unir PDFs - {% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-header gradient-header-manipulation">
+                <h4 class="mb-0">
+                    <i class="ti ti-file-plus"></i>
+                    Unir PDFs
+                </h4>
+            </div>
+            <div class="card-body">
+                <form id="mergeForm">
+                    <!-- Merge Method Selection -->
+                    <div class="mb-3">
+                        <label class="form-label">Método de unión</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="mergeMethod" id="methodPyPDF2" value="pypdf2" checked>
+                            <label class="btn btn-outline-primary" for="methodPyPDF2">
+                                <i class="ti ti-file"></i> Estándar
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="mergeMethod" id="methodPikePDF" value="pikepdf">
+                            <label class="btn btn-outline-primary" for="methodPikePDF">
+                                <i class="ti ti-file-plus"></i> Avanzado
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Drop Zone -->
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar PDFs</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-content">
+                                <i class="ti ti-cloud-upload text-muted" style="font-size: 3rem;"></i>
+                                <p class="mb-0">Arrastra y suelta archivos PDF aquí</p>
+                                <p class="text-muted small">o</p>
+                                <label for="pdfFiles" class="btn btn-outline-primary" style="cursor: pointer;">
+                                    <i class="ti ti-folder"></i>
+                                    Seleccionar archivos
+                                </label>
+                                <input type="file" id="pdfFiles" multiple accept=".pdf" class="d-none">
+                            </div>
+                        </div>
+                        <div class="form-text text-muted">
+                            Mínimo 2 archivos. Tamaño máximo por archivo: 50MB.
+                        </div>
+                    </div>
+                    
+                    <!-- File List -->
+                    <div id="fileList" class="mb-3 d-none">
+                        <label class="form-label">Archivos seleccionados, en este orden:</label>
+                        <ul class="list-group" id="selectedFilesList"></ul>
+                        <div class="form-text text-muted">
+                            El PDF final respeta este orden. Usá las flechas para mover un archivo,
+                            o arrastralo con el mouse. El número indica la posición en el resultado.
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <i class="ti ti-file-plus"></i>
+                            Unir PDFs
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="resetBtn">
+                            <i class="ti ti-arrow-back-up"></i>
+                            Reiniciar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Progress -->
+                <div id="progress" class="d-none mt-3" role="status" aria-live="polite">
+                    <progress class="w-100" aria-label="Procesando" style="height: 25px;"></progress>
+                    <p class="text-center text-muted mt-2" id="progressText">
+                        Uniendo PDFs...
+                    </p>
+                </div>
+                
+                <!-- Error -->
+                <div id="error" class="d-none mt-3" role="alert" aria-live="assertive">
+                    <div class="alert alert-danger">
+                        <i class="ti ti-alert-triangle"></i>
+                        <strong>Error:</strong> <span id="errorMessage"></span>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary" id="retryBtn">
+                            <i class="ti ti-reload"></i>
+                            Intentar nuevamente
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

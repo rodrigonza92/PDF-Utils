@@ -1,0 +1,16 @@
+venv/
+.git/
+__pycache__/
+*.pyc
+.atl/
+plans/
+docs/
+tests/
+.venv/
+.env
+*.md
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
