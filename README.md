@@ -1,11 +1,20 @@
-# PDF Utils
+<div align="center">
+  <img src="assets/banner.png" alt="PDF Utils" width="850" />
+</div>
 
-Herramienta web autoalojada para convertir y manipular PDFs. Todo el
-procesamiento ocurre en la propia máquina: los archivos no se envían a servicios
-de terceros y no quedan guardados en disco.
+<br />
 
-Interfaz web con una tarjeta por operación, API REST bajo el mismo origen y una
-imagen Docker autocontenida (FastAPI + LibreOffice + Ghostscript + Tesseract).
+<p align="center">
+  <a href="https://github.com/rodrigonza92/PDF-Utils/stargazers"><img src="https://badgen.net/github/stars/rodrigonza92/PDF-Utils?icon=github" alt="GitHub stars" /></a>
+  &nbsp;
+  <a href="https://github.com/rodrigonza92/PDF-Utils/commits/main"><img src="https://badgen.net/github/last-commit/rodrigonza92/PDF-Utils" alt="Last commit" /></a>
+  &nbsp;
+  <a href="https://github.com/rodrigonza92/PDF-Utils/blob/main/LICENSE"><img src="https://badgen.net/github/license/rodrigonza92/PDF-Utils" alt="License" /></a>
+</p>
+
+**PDF Utils** es una herramienta web autoalojada para convertir y manipular PDFs. Todo el procesamiento ocurre en la propia máquina: los archivos no se envían a servicios de terceros y no quedan guardados en disco.
+
+Interfaz web con una tarjeta por operación, API REST bajo el mismo origen y una imagen Docker autocontenida (FastAPI + LibreOffice + Ghostscript + Tesseract).
 
 ## Qué hace
 
@@ -30,12 +39,12 @@ La lista exacta de tarjetas está en la portada (`/`); cada operación tiene su
 ruta documentada en [docs/API-OPERACIONES.md](docs/API-OPERACIONES.md) y
 [docs/API_CONVERSIONS.md](docs/API_CONVERSIONS.md).
 
-## Capturas
+## Previews
 
 <table>
   <tr>
-    <td align="center"><img src="assets/screenshots/portada.png" alt="Portada con las tarjetas de herramientas" width="420"><br><sub>Portada: las 24 herramientas en tres secciones</sub></td>
-    <td align="center"><img src="assets/screenshots/comprimir.png" alt="Página de Comprimir PDF" width="420"><br><sub>Comprimir PDF: formulario y nivel de compresión</sub></td>
+    <td align="center"><img src="assets/screenshots/portada.png" alt="Portada con las tarjetas de herramientas" width="300"><br><sub>Portada: las 24 herramientas en tres secciones</sub></td>
+    <td align="center"><img src="assets/screenshots/comprimir.png" alt="Página de Comprimir PDF" width="440"><br><sub>Comprimir PDF: formulario y nivel de compresión</sub></td>
   </tr>
 </table>
 
@@ -144,8 +153,9 @@ BASE=http://localhost:8000 python scripts/smoke_stack.py
 
 ## Seguridad
 
-**No tiene autenticación por diseño**: está pensado para correr en una red
-interna o detrás de un proxy con TLS. El perímetro es la red, no la aplicación.
+> [!WARNING]
+> **No tiene autenticación por diseño**: está pensado para correr en una red interna o detrás de un proxy con TLS. El perímetro es la red, no la aplicación.
+
 Controles y límites aceptados en [SECURITY.md](SECURITY.md). Resumen:
 
 - Tope de archivo en la app (50 MiB, devuelve 413) y en el borde (Caddy, 60 MB).
@@ -188,6 +198,8 @@ requirements.txt · requirements.lock · requirements-dev.txt
 
 ## Licencia
 
+Copyright (C) 2026 Rodrigo Gonza
+
 GNU Affero General Public License v3.0 — ver [LICENSE](LICENSE).
-La atribución de terceros (incluido el código portado desde Stirling-PDF bajo
-MIT) está en [NOTICE](NOTICE).
+
+La atribución de terceros (incluido el código portado desde Stirling-PDF bajo MIT) está en [NOTICE](NOTICE).
