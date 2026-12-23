@@ -74,8 +74,13 @@ Las dependencias de Python se instalan desde `requirements.lock` con
 `--require-hashes`. Para cambiarlas:
 
 ```bash
-uv pip compile requirements.txt -o requirements.lock --generate-hashes
+uv pip compile requirements.txt -o requirements.lock --python-version 3.12 --generate-hashes
+uv pip compile requirements-dev.txt -o requirements-dev.lock --python-version 3.12 --generate-hashes -c requirements.lock
 ```
+
+Las imágenes base de Docker están fijadas por digest y las GitHub Actions por
+SHA; `pip-audit` audita el lock en CI y Dependabot propone actualizaciones
+semanales de pip, Docker y Actions.
 
 ### Con TLS y Caddy (producción)
 
@@ -98,7 +103,8 @@ Hacen falta los binarios del sistema que trae la imagen: `ghostscript`, `qpdf`,
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements.lock
+python -m pip install --require-hashes -r requirements-dev.lock
 uvicorn app.main:app --port 8000 --reload
 ```
 
@@ -188,7 +194,7 @@ tests/      unit, api, integration, e2e y fixtures
 docker/     Dockerfile, docker-compose.yml, docker-compose.prod.yml, Caddyfile
 docs/       API-OPERACIONES, API_CONVERSIONS, DEPLOY, PORT-FROM-STIRLING
 scripts/    smoke_stack.py
-requirements.txt · requirements.lock · requirements-dev.txt
+requirements.txt · requirements.lock · requirements-dev.txt · requirements-dev.lock
 ```
 
 ## Documentación

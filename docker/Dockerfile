@@ -1,7 +1,7 @@
 # ============================================================
 # STAGE 1: Builder — Mono + .NET packages pesados
 # ============================================================
-FROM python:3.12-slim AS builder
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS builder
 
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
@@ -23,7 +23,7 @@ WORKDIR /app
 # ============================================================
 # STAGE 2: Runtime — producción
 # ============================================================
-FROM python:3.12-slim AS runtime
+FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
 LABEL org.opencontainers.image.title="PDF Utils" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
       org.opencontainers.image.description="Herramientas PDF autohospedadas: convertir, comprimir, OCR, organizar"
@@ -34,6 +34,9 @@ ARG NO_PROXY
 ENV HTTP_PROXY=${HTTP_PROXY} HTTPS_PROXY=${HTTPS_PROXY} NO_PROXY=${NO_PROXY} \
     PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 
+# Paquetes apt: --no-install-recommends; las versiones las fija el snapshot
+# Debian de la imagen base pineada por digest (fijarlas acá exigiría además
+# fijar un snapshot de Debian).
 RUN set -eu; \
     echo "Acquire::http::Proxy \"${HTTP_PROXY}\";" > /etc/apt/apt.conf.d/proxy.conf; \
     apt-get update; \
@@ -51,7 +54,8 @@ COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/pytho
 
 COPY requirements.txt requirements.lock ./
 # Instala desde el lock con hashes: mismo árbol en cada build.
-# Al cambiar requirements.txt: uv pip compile requirements.txt -o requirements.lock --generate-hashes
+# Al cambiar requirements.txt:
+# uv pip compile requirements.txt -o requirements.lock --python-version 3.12 --generate-hashes
 RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 
 COPY app/ ./app/

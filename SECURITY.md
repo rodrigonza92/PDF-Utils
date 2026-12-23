@@ -28,6 +28,7 @@ corrección.
 | Borde (Caddy) | TLS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, logs JSON con rotación |
 | Sin servicios externos | Todo el procesamiento es local; ninguna librería manda documentos a internet |
 | Subprocess | Ghostscript, qpdf, LibreOffice y Tesseract se llaman con listas de argumentos y timeouts |
+| Cadena de suministro | Imágenes base y Caddy fijadas por digest; GitHub Actions por SHA; dependencias Python instaladas con `--require-hashes` desde `requirements.lock` y `requirements-dev.lock`; `pip-audit` en CI y Dependabot semanal para pip, Docker y Actions |
 
 ## Riesgos aceptados y límites
 
