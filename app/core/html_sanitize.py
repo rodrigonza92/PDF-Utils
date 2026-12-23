@@ -40,6 +40,62 @@ _CONTENT_ATTR_RE = re.compile(
 _REMOTE_IN_TEXT_RE = re.compile(r'(?:https?|ftp):|(?://|\\)', re.IGNORECASE)
 
 
+def _decode_css_escapes(value: str) -> str:
+    """Decode CSS backslash escapes so checks see what the CSS parser sees.
+
+    A CSS escape is backslash + 1-6 hex digits (optionally followed by one
+    whitespace) or backslash + any character. Keeping this small and strict
+    closes the `url(\68\74\74\70://...)` and `@import "h\74 tp://..."` bypasses.
+    """
+    out: list[str] = []
+    i = 0
+    length = len(value)
+    while i < length:
+        ch = value[i]
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        if i + 1 >= length:
+            i += 1
+            continue
+        nxt = value[i + 1]
+        if nxt in "\r\n\f":
+            # Escaped newline is a line continuation, not a character.
+            i += 2
+            if nxt == "\r" and i < length and value[i] == "\n":
+                i += 1
+            continue
+        if nxt in "0123456789abcdefABCDEF":
+            j = i + 1
+            hex_digits = []
+            while j < length and len(hex_digits) < 6 and value[j] in "0123456789abcdefABCDEF":
+                hex_digits.append(value[j])
+                j += 1
+            if j < length and value[j] in " \t\r\n\f":
+                j += 1 if not (value[j] == "\r" and j + 1 < length and value[j + 1] == "\n") else 2
+            try:
+                codepoint = int("".join(hex_digits), 16)
+                if codepoint == 0 or codepoint > 0x10FFFF or 0xD800 <= codepoint <= 0xDFFF:
+                    out.append("\ufffd")
+                else:
+                    out.append(chr(codepoint))
+            except ValueError:
+                out.append("\ufffd")
+            i = j
+            continue
+        out.append(nxt)
+        i += 2
+    return "".join(out)
+
+
+def _css_url_value_is_blocked(value: str) -> bool:
+    """Check a CSS url()/@import argument after decoding escapes/comments."""
+    normalized = _decode_css_escapes(value)
+    normalized = re.sub(r"/\*.*?\*/", "", normalized, flags=re.DOTALL)
+    return is_blocked_url(normalized)
+
+
 def is_blocked_url(value: str) -> bool:
     """Whether a URL value points to an external or absolute resource."""
     if not value:
@@ -88,13 +144,13 @@ def _sanitize_attr(match: re.Match) -> str:
 
 
 def _sanitize_css_url(match: re.Match) -> str:
-    if is_blocked_url(match.group("url")):
+    if _css_url_value_is_blocked(match.group("url")):
         return "url()"
     return match.group(0)
 
 
 def _sanitize_css_import(match: re.Match) -> str:
-    if is_blocked_url(match.group("url")):
+    if _css_url_value_is_blocked(match.group("url")):
         return f"{match.group(1)}url()"
     return match.group(0)
 

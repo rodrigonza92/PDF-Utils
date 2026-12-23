@@ -123,6 +123,18 @@ def test_wildcard_origins_are_safely_ignored():
 # ---------------------------------------------------------------------------
 
 
+def test_sanitizer_decodes_css_escapes_before_scheme_check():
+    document = (
+        '<style>body{background:url(\\68\\74\\74\\70://evil.example/x)}</style>'
+        '<style>@import "h\\74 tp://evil.example/import.css";</style>'
+        '<div style="background:url(\\66\\69\\6c\\65:///etc/passwd)"></div>'
+        '<div style="background:url(/*comment*/https://evil.example/y)"></div>'
+    )
+    sanitized = sanitize_html_for_offline_render(document)
+    assert "evil.example" not in sanitized
+    assert "etc/passwd" not in sanitized
+
+
 def test_sanitizer_neutralizes_remote_resources_and_keeps_local_paths():
     document = """<!DOCTYPE html>
 <html><head>
