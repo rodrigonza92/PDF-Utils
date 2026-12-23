@@ -13,6 +13,7 @@ from ...core.office_to_pdf.word_to_pdf import convert_word_to_pdf
 from ...services.file_manager import FileManager, cleanup_workspace
 from ...api.dependencies import get_file_manager, validate_word_upload
 from ...core.exceptions import WordToPDFError
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,7 @@ router = APIRouter(prefix="/word-to-pdf", tags=["Conversions"])
 async def word_to_pdf_endpoint(
     file: UploadFile = File(..., description="Word file to convert (DOC or DOCX)"),
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Convert a Word document (DOC/DOCX) to PDF format.
 

@@ -15,6 +15,11 @@ from ..core.common import sanitize_filename
 
 logger = logging.getLogger(__name__)
 
+# Uploads are copied in bounded chunks so a large request never lands whole in
+# memory. The limit is still enforced while reading: multipart metadata is not
+# trusted as the sole size check.
+UPLOAD_CHUNK_SIZE = 1024 * 1024
+
 
 class FileManager:
     """Manages temporary files for PDF processing.
@@ -40,18 +45,19 @@ class FileManager:
         self.temp_dir.mkdir(parents=True, exist_ok=True)
     
     async def save_upload_file(self, upload_file: UploadFile) -> Path:
-        """Save an uploaded file to temporary directory.
-        
+        """Save an uploaded file to temporary directory using bounded reads.
+
         Args:
             upload_file: FastAPI UploadFile object
-            
+
         Returns:
             Path to the saved file
-            
+
         Raises:
-            ValueError: If file is too large or invalid type
+            HTTPException: If the upload exceeds settings.max_file_size
+            RuntimeError: If writing the upload fails
         """
-        # Validate file size
+        # Validate declared size first (cheap rejection).
         if upload_file.size and upload_file.size > settings.max_file_size:
             # 413, no 500: el archivo es del cliente. Se responde aca porque este es el
             # punto que conoce el limite; las rutas dejan pasar la HTTPException.
@@ -62,7 +68,7 @@ class FileManager:
                     f"(max: {settings.max_file_size} bytes)"
                 ),
             )
-        
+
         # Sanitize filename
         filename = sanitize_filename(upload_file.filename or "uploaded_file")
         file_path = self.temp_dir / filename
@@ -70,15 +76,54 @@ class FileManager:
         while file_path.exists():
             file_path = self.temp_dir / f"{Path(filename).stem}_{counter}{Path(filename).suffix}"
             counter += 1
-        
-        # Save file
+
+        return await self.save_upload_file_at(upload_file, file_path)
+
+    async def save_upload_file_at(
+        self, upload_file: UploadFile, file_path: Path
+    ) -> Path:
+        """Stream an upload into ``file_path``, aborting as soon as it is too large.
+
+        The declared ``upload_file.size`` is only a fast-path hint; the real
+        limit is enforced from the bytes actually read, in chunks of at most
+        ``UPLOAD_CHUNK_SIZE``. A rejected or failed copy never leaves a partial
+        file behind.
+        """
+        limit = settings.max_file_size
+        declared_size = upload_file.size
+        if declared_size and declared_size > limit:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=(
+                    f"File too large: {declared_size} bytes "
+                    f"(max: {limit} bytes)"
+                ),
+            )
+
+        total = 0
         try:
-            async with aiofiles.open(file_path, 'wb') as f:
-                content = await upload_file.read()
-                await f.write(content)
+            async with aiofiles.open(file_path, 'wb') as destination:
+                while True:
+                    chunk = await upload_file.read(UPLOAD_CHUNK_SIZE)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > limit:
+                        raise HTTPException(
+                            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                            detail=(
+                                f"File too large: exceeds {limit} bytes "
+                                f"(max: {limit} bytes)"
+                            ),
+                        )
+                    await destination.write(chunk)
+        except HTTPException:
+            file_path.unlink(missing_ok=True)
+            raise
         except Exception as e:
+            file_path.unlink(missing_ok=True)
             raise RuntimeError(f"Failed to save file: {e}") from e
-        
+
         return file_path
     
     def validate_file_size(self, file_path: Path) -> None:

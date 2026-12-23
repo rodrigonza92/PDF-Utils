@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     rate_limit_burst: int = 10  # Solicitudes burst permitidas
     rate_limit_storage_type: str = "memory"  # Tipo de almacenamiento: memory, redis
     rate_limit_redis_url: str = "redis://localhost:6379"  # URL de Redis para rate limiting
+
+    # Límites para conversiones pesadas (LibreOffice, OCR, Ghostscript, etc.)
+    heavy_conversion_max_concurrency: int = 4  # Conversiones pesadas simultáneas
+    heavy_rate_limit_requests: int = 5  # Solicitudes pesadas permitidas por cliente
+    heavy_rate_limit_period: int = 60  # Período del límite pesado en segundos
     
     # Allowed MIME types
     allowed_pdf_mime_types: List[str] = [

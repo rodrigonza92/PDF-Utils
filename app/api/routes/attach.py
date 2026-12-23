@@ -51,11 +51,9 @@ async def attach_file_endpoint(
         main_path = await validate_pdf_upload(main_file, file_manager)
         workspace = file_manager.get_temp_dir("attach")
         attachment_path = workspace / Path(attachment_file.filename or "attachment").name
-        
-        # Save attachment file
-        with open(attachment_path, "wb") as f:
-            content = await attachment_file.read()
-            f.write(content)
+
+        # Save attachment file using the bounded streaming copy.
+        await file_manager.save_upload_file_at(attachment_file, attachment_path)
         
         # Determine output path
         output_path = workspace / "with_attachment.pdf"

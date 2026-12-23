@@ -3,6 +3,7 @@
 Handles PDF compression requests.
 """
 
+import asyncio
 from pathlib import Path
 from typing import List
 from fastapi import APIRouter, UploadFile, File, Form, Depends, HTTPException, status
@@ -21,6 +22,7 @@ from ...core.performance import (
     get_performance_metrics
 )
 from ...config.settings import settings
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 router = APIRouter(prefix="/compress", tags=["compress"])
 
@@ -30,6 +32,7 @@ async def compress_pdf_endpoint(
     file: UploadFile = File(..., description="PDF file to compress"),
     quality: str = Form("ebook", description="Compression quality: screen, ebook, printer, prepress"),
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Compress a PDF file.
     
@@ -72,7 +75,7 @@ async def compress_pdf_endpoint(
         # Compress PDF with performance optimizations
         with memory_cleanup():
             with with_timeout(settings.compression_timeout):
-                compress_pdf(input_path, output_path, profile)
+                await asyncio.to_thread(compress_pdf, input_path, output_path, profile)
         
         # Get file size
         file_size = output_path.stat().st_size

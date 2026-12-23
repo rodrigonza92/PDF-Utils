@@ -13,6 +13,7 @@ from ...core.office_to_pdf.powerpoint_to_pdf import convert_powerpoint_to_pdf
 from ...services.file_manager import FileManager, cleanup_workspace
 from ...api.dependencies import get_file_manager, validate_powerpoint_upload
 from ...core.exceptions import PowerPointToPDFError
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +24,7 @@ router = APIRouter(prefix="/powerpoint-to-pdf", tags=["Conversions"])
 async def powerpoint_to_pdf_endpoint(
     file: UploadFile = File(..., description="PowerPoint file to convert (PPT or PPTX)"),
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Convert a PowerPoint presentation (PPT/PPTX) to PDF format.
 

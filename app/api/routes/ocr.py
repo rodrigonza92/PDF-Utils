@@ -1,5 +1,6 @@
 """OCR API route: add a text layer to a scanned PDF."""
 
+import asyncio
 import re
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
@@ -9,6 +10,7 @@ from starlette.background import BackgroundTask
 from ...api.dependencies import get_file_manager, validate_pdf_upload
 from ...core.exceptions import UnprocessableInputError
 from ...core.ocr_open import MAX_PAGES, OCRError, ocr_pdf
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 from ...services.file_manager import FileManager, cleanup_workspace
 
 router = APIRouter(prefix="/ocr", tags=["ocr"])
@@ -23,6 +25,7 @@ async def ocr_endpoint(
     file: UploadFile = File(..., description="Scanned PDF to recognise"),
     language: str = Form("spa+eng", description="Tesseract languages, joined with +"),
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Return the same PDF with an invisible text layer under the images."""
     if not IDIOMAS.match(language or ""):
@@ -42,7 +45,7 @@ async def ocr_endpoint(
         workspace = file_manager.get_temp_dir("ocr")
         output_path = workspace / "ocr.pdf"
 
-        ocr_pdf(input_path, output_path, language=language)
+        await asyncio.to_thread(ocr_pdf, input_path, output_path, language=language)
 
         pendiente = False
         return FileResponse(

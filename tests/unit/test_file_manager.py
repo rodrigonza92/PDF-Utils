@@ -35,7 +35,7 @@ class TestFileManagerSaveUpload:
         mock_file = MagicMock()
         mock_file.filename = "test.pdf"
         mock_file.size = len(sample_pdf_bytes)
-        mock_file.read = AsyncMock(return_value=sample_pdf_bytes)
+        mock_file.read = AsyncMock(side_effect=[sample_pdf_bytes, b""])
 
         path = await file_manager.save_upload_file(mock_file)
         assert path.exists()
@@ -56,7 +56,7 @@ class TestFileManagerSaveUpload:
         mock_file = MagicMock()
         mock_file.filename = "test.pdf"
         mock_file.size = len(sample_pdf_bytes)
-        mock_file.read = AsyncMock(return_value=sample_pdf_bytes)
+        mock_file.read = AsyncMock(side_effect=[sample_pdf_bytes, b""])
 
         path = await file_manager.save_upload_file(mock_file)
         assert path.exists()

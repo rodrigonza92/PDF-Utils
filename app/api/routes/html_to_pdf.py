@@ -11,6 +11,7 @@ from starlette.background import BackgroundTask
 from ...core.html_to_pdf_open import html_to_pdf
 from ...services.file_manager import FileManager, cleanup_workspace
 from ...api.dependencies import get_file_manager, validate_html_upload
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 router = APIRouter(prefix="/html-to-pdf", tags=["html-to-pdf"])
 
@@ -22,6 +23,7 @@ async def html_to_pdf_endpoint(
     enable_media_queries: bool = True,
     font_embedding: str = "embed",
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Convert an HTML file to PDF format.
 

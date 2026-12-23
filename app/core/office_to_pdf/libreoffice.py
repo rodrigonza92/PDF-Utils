@@ -4,6 +4,7 @@ This module provides a generic wrapper around LibreOffice's headless CLI
 for converting Word, PowerPoint, Excel and other office documents to PDF.
 """
 
+import asyncio
 import logging
 import shutil
 import subprocess
@@ -113,7 +114,8 @@ class LibreOfficeProcessor:
         ]
 
         try:
-            result = subprocess.run(
+            result = await asyncio.to_thread(
+                subprocess.run,
                 cmd,
                 capture_output=True,
                 text=True,

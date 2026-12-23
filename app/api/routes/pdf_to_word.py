@@ -3,6 +3,7 @@
 Handles PDF to Word conversion requests.
 """
 
+import asyncio
 from pathlib import Path
 import logging
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException, status, BackgroundTasks
@@ -14,6 +15,7 @@ from ...core.pdf_to_docx import pdf_to_docx
 from ...core.pdf_to_word_open import docx_to_doc, pdf_to_word as pdf_to_word_open
 from ...services.file_manager import FileManager, cleanup_workspace
 from ...api.dependencies import get_file_manager, validate_pdf_upload
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 
 def _cleanup_paths(*paths: Path) -> None:
@@ -36,6 +38,7 @@ async def pdf_to_word_endpoint(
     format: str = "docx",
     mode: str = "flow",
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Convert a PDF file to Word format (DOC/DOCX).
 
@@ -100,11 +103,11 @@ async def pdf_to_word_endpoint(
         # .doc is produced from the .docx with LibreOffice headless.
         if format.lower() == "doc":
             docx_path = workspace / f"{input_path.stem}.docx"
-            convert(input_path, docx_path)
-            output_path = docx_to_doc(docx_path, workspace)
+            await asyncio.to_thread(convert, input_path, docx_path)
+            output_path = await asyncio.to_thread(docx_to_doc, docx_path, workspace)
             media_type = "application/msword"
         else:
-            convert(input_path, output_path)
+            await asyncio.to_thread(convert, input_path, output_path)
             media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
         filename = output_path.name

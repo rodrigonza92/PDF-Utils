@@ -12,6 +12,7 @@ from ...core.exceptions import UnprocessableInputError
 from ...core.markdown_to_pdf_open import markdown_to_pdf
 from ...services.file_manager import FileManager, cleanup_workspace
 from ...api.dependencies import get_file_manager
+from ...core.heavy_conversion import enforce_heavy_conversion_limits
 
 router = APIRouter(prefix="/markdown-to-pdf", tags=["markdown-to-pdf"])
 
@@ -20,6 +21,7 @@ router = APIRouter(prefix="/markdown-to-pdf", tags=["markdown-to-pdf"])
 async def markdown_to_pdf_endpoint(
     file: UploadFile = File(..., description="Markdown file to convert"),
     file_manager: FileManager = Depends(get_file_manager),
+    _heavy_conversion: None = Depends(enforce_heavy_conversion_limits),
 ) -> FileResponse:
     """Convert a Markdown file to PDF format.
 
