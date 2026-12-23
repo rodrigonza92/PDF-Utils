@@ -1,7 +1,7 @@
 # ============================================================
 # STAGE 1: Builder — Mono + .NET packages pesados
 # ============================================================
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS builder
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS builder
 
 ARG HTTP_PROXY
 ARG HTTPS_PROXY
@@ -23,7 +23,7 @@ WORKDIR /app
 # ============================================================
 # STAGE 2: Runtime — producción
 # ============================================================
-FROM python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14 AS runtime
+FROM python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 AS runtime
 LABEL org.opencontainers.image.title="PDF Utils" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later" \
       org.opencontainers.image.description="Herramientas PDF autohospedadas: convertir, comprimir, OCR, organizar"
