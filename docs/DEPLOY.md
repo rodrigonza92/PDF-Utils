@@ -21,6 +21,12 @@ La app no es alcanzable desde la red: sólo Caddy la ve, por la red interna del 
 Eso no es una optimización, es la garantía de que nadie saltea el límite de tamaño ni el
 TLS.
 
+El compose separa dos redes: `internal` (`internal: true`, sin gateway) donde vive sólo
+`app`, y `public` para la pata de Caddy que atiende 80/443. La app no puede iniciar
+conexiones salientes a Internet ni a la LAN del host (mitiga el fetch remoto/SSRF de
+LibreOffice); además, `/html-to-pdf/` neutraliza URLs remotas antes de convertir y
+`CORS_ALLOW_ORIGINS` queda vacío por default (mismo origen, sin credenciales).
+
 ## Requisitos del servidor
 
 - Debian 12 o 13, con Docker Engine 24+ y el plugin `docker compose` (`docker compose version`).

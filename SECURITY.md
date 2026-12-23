@@ -19,7 +19,10 @@ corrección.
 |---|---|
 | Tamaño | `MAX_FILE_SIZE` (50 MiB por default) en la app; Caddy corta requests de más de 60 MB |
 | Validación | MIME y extensión por operación; los PDF se abren con pikepdf para comprobar que son válidos; los idiomas de OCR se validan con una expresión regular |
-| Rate limiting | Por IP: 100 peticiones por minuto por default, configurable |
+| Rate limiting | Por IP: 100 peticiones por minuto por default, configurable; 5/min adicionales en conversiones pesadas |
+| CORS | Orígenes explícitos vía `CORS_ALLOW_ORIGINS` (vacío = mismo origen), sin credenciales y sin comodines |
+| Red de producción | La app sólo está en una red interna de Docker sin gateway a Internet; Caddy es el único con red pública |
+| HTML a PDF | Las URLs remotas (`http(s)`, `//`, etc.) se neutralizan antes de entregar el HTML a LibreOffice; se conservan rutas relativas locales |
 | Temporales | Un workspace por request dentro de `TEMP_DIR`; se borra también si la conversión falla. En producción `tmpfs` (RAM) |
 | Contenedor | Usuario no root, `read_only`, `cap_drop: ALL`, `no-new-privileges`, límites de memoria, CPU y procesos, `shm_size: 512m` |
 | Borde (Caddy) | TLS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, logs JSON con rotación |

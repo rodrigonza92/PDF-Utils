@@ -15,6 +15,11 @@ name: pdf-utils
 
 services:
   app:
+    # Sólo en la red interna: sin gateway a Internet ni a la LAN del host.
+    # Caddy es el único que tiene una pata en la red pública.
+    networks:
+      - internal
+
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -78,6 +83,9 @@ services:
   caddy:
     image: caddy:2.11.2-alpine
     container_name: pdf-utils-edge
+    networks:
+      - internal
+      - public
     ports:
       - "80:80"
       - "443:443"
@@ -90,6 +98,15 @@ services:
     depends_on:
       - app
     restart: unless-stopped
+
+networks:
+  # internal: true quita el gateway por defecto. La app no puede iniciar
+  # conexiones salientes (mitiga SSRF/fetch remoto de LibreOffice, PU-03).
+  internal:
+    internal: true
+  # Red con gateway sólo para Caddy: atiende a los clientes del host/LAN.
+  public:
+    driver: bridge
 
 volumes:
   caddy_data:

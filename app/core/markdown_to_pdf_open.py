@@ -14,6 +14,7 @@ from pathlib import Path
 import markdown
 
 from .exceptions import UnprocessableInputError
+from .html_sanitize import sanitize_html_for_offline_render
 from .office_to_pdf.libreoffice import LibreOfficeProcessor
 
 
@@ -68,8 +69,9 @@ async def markdown_to_pdf(input_path: Path, output_path: Path, workspace: Path) 
 
     body = markdown.markdown(source, extensions=_EXTENSIONS)
     html_path = workspace / f"{input_path.stem}.html"
+    rendered_html = _TEMPLATE.format(title=escape(input_path.stem), body=body)
     html_path.write_text(
-        _TEMPLATE.format(title=escape(input_path.stem), body=body), encoding="utf-8"
+        sanitize_html_for_offline_render(rendered_html), encoding="utf-8"
     )
 
     try:

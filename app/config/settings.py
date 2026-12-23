@@ -3,9 +3,12 @@
 Centralized configuration loaded from environment variables.
 """
 
+import json
 from pathlib import Path
-from typing import List
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import Annotated, Any, List
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -45,10 +48,10 @@ class Settings(BaseSettings):
     rate_limit_storage_type: str = "memory"  # Tipo de almacenamiento: memory, redis
     rate_limit_redis_url: str = "redis://localhost:6379"  # URL de Redis para rate limiting
 
-    # Límites para conversiones pesadas (LibreOffice, OCR, Ghostscript, etc.)
-    heavy_conversion_max_concurrency: int = 4  # Conversiones pesadas simultáneas
+    # LÃ­mites para conversiones pesadas (LibreOffice, OCR, Ghostscript, etc.)
+    heavy_conversion_max_concurrency: int = 4  # Conversiones pesadas simultÃ¡neas
     heavy_rate_limit_requests: int = 5  # Solicitudes pesadas permitidas por cliente
-    heavy_rate_limit_period: int = 60  # Período del límite pesado en segundos
+    heavy_rate_limit_period: int = 60  # PerÃ­odo del lÃ­mite pesado en segundos
     
     # Allowed MIME types
     allowed_pdf_mime_types: List[str] = [
@@ -109,9 +112,36 @@ class Settings(BaseSettings):
     powerpoint_to_pdf_timeout: int = 60
     excel_to_pdf_timeout: int = 60
     
+    # CORS: empty list means same-origin only. Comma-separated or JSON list.
+    # Wildcards are ignored by the application when configuring CORS.
+    cors_allow_origins: Annotated[List[str], NoDecode] = []
+
     # Application settings
     app_name: str = "PDF Utils - Web"
     app_version: str = "1.0.0"
+
+    @field_validator("cors_allow_origins", mode="before")
+    @classmethod
+    def _parse_cors_allow_origins(cls, value: Any) -> List[str]:
+        if value is None:
+            return []
+        if isinstance(value, str):
+            raw = value.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                parsed = json.loads(raw)
+                if isinstance(parsed, list):
+                    items = [str(item).strip() for item in parsed]
+                else:
+                    items = [str(parsed).strip()]
+            else:
+                items = [item.strip() for item in raw.split(",")]
+        elif isinstance(value, (list, tuple, set)):
+            items = [str(item).strip() for item in value]
+        else:
+            items = [str(value).strip()]
+        return [item for item in items if item and "*" not in item]
     
     class Config(SettingsConfigDict):
         env_file = ".env"

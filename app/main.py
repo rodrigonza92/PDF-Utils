@@ -31,14 +31,39 @@ app = FastAPI(
     description="Web-based PDF processing tools: compress, unlock, merge, images to PDF, PDF to DOCX, extract images, rotate, attach, delete pages, split pages, split single pages, pikepdf merge, PDF to Word, PDF to Excel, PDF to PowerPoint, HTML to PDF, PDF to HTML, PDF to SVG, PDF to XPS, Text to PDF, XPS to PDF",
 )
 
-# Configure CORS (for LAN access)
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins for LAN use
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+def normalize_cors_origins(origins) -> list[str]:
+    """Return explicit, usable CORS origins; wildcard entries are ignored.
+
+    The service is same-origin by default. An origin containing ``*`` cannot
+    be listed literally and would widen access, so it is dropped instead of
+    being forwarded to Starlette.
+    """
+    normalized: list[str] = []
+    for raw in origins or []:
+        origin = str(raw).strip().rstrip("/")
+        if not origin or "*" in origin:
+            continue
+        if origin not in normalized:
+            normalized.append(origin)
+    return normalized
+
+
+def configure_cors(target_app: FastAPI, origins=None) -> None:
+    """Install CORS with explicit origins and without credentials."""
+    allow_origins = normalize_cors_origins(
+        settings.cors_allow_origins if origins is None else origins
+    )
+    target_app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allow_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["*"],
+    )
+
+
+# Configure CORS: empty by default (same-origin only), explicit origins opt-in.
+configure_cors(app)
 
 # Add rate limiting middleware
 if settings.enable_rate_limiting:

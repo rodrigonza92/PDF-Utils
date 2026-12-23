@@ -118,6 +118,7 @@ Todo por variables de entorno, o por un `.env` en la raíz. La plantilla está e
 | `LIBREOFFICE_PATH` | `""` | ruta a `soffice`; vacío = autodetección |
 | `ENABLE_RATE_LIMITING` | `true` | límite por IP |
 | `RATE_LIMIT_REQUESTS` / `RATE_LIMIT_PERIOD` | `100` / `60` | peticiones por período (s) |
+| `CORS_ALLOW_ORIGINS` | `""` | orígenes CORS explícitos separados por coma (o lista JSON); vacío = mismo origen, sin credenciales ni comodines |
 | `HEAVY_CONVERSION_MAX_CONCURRENCY` | `4` | conversiones pesadas simultáneas (excedido: 503) |
 | `HEAVY_RATE_LIMIT_REQUESTS` / `HEAVY_RATE_LIMIT_PERIOD` | `5` / `60` | cuota por IP para endpoints pesados (excedida: 429) |
 | `ENABLE_CACHE` / `CACHE_TTL` | `true` / `3600` | caché de resultados intermedios |
