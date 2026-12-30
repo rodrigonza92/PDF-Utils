@@ -10,7 +10,7 @@ pydantic-settings>=2.0.0
 # PDF Processing (lightweight)
 pymupdf>=1.23.0
 pikepdf>=9.11.0
-pypdf>=5.0.0
+pypdf>=7.4.2
 pdf2docx>=0.5.8
 # Importadas a nivel de modulo por app/core (deben existir en runtime)
 openpyxl>=3.1.5
