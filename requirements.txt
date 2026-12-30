@@ -5,7 +5,7 @@ python-multipart>=0.0.6
 
 # Validación y Configuración
 pydantic>=2.14.4
-pydantic-settings>=2.0.0
+pydantic-settings>=2.16.4
 
 # PDF Processing (lightweight)
 pymupdf>=1.23.0
